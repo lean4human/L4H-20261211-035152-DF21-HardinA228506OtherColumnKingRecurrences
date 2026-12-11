@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one or width one the finite product still has the correct geometry. A zero dimension makes the corner condition impossible and is outside the obligations.",
+      "clause": "array-count",
+      "conclusion": "The filtered cardinality cast to integers represents the source value T at the stated height and column.",
+      "definitions": "Fin n times Fin k indexes the labeled cells from zero, Bool encodes the two entries, and the filter counts each admissible function once.",
+      "dependencies": "The count uses finite enumeration and standard Mathlib finite index, Boolean, cardinality and integer operations.",
+      "hypotheses": "For positive dimensions, the two finite existential indices with value zero select the unique top-left cell and require it to be occupied.",
+      "nonvacuity": "For every positive pair of dimensions, the array whose sole occupied cell is the corner satisfies the defining predicate.",
+      "quantifiers": "Both dimensions range over positive integers in the source. Every use of count in the six obligations has both dimensions positive.",
+      "scope_and_credit": "The definition is in the name of the A228506 entry credited to R. H. Hardin. Its entry date is August 23, 2013.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance uses ordinary natural coordinates without wraparound. In a one-cell rectangle there is no distinct pair.",
+      "clause": "king-adjacency",
+      "conclusion": "Lean negates the conjunction that both entries are true, which is precisely the required exclusion.",
+      "definitions": "Natural coordinate distance is absolute difference. Maximum distance one implements horizontal, vertical and both diagonal adjacencies.",
+      "dependencies": "The predicate uses natural distance and maximum on finite coordinates inside the literal count.",
+      "hypotheses": "The antecedents are distinctness of the two cells and maximum coordinate distance one, with each coordinate taken inside the given rectangle.",
+      "nonvacuity": "An admissible assignment exists by occupying only the corner, and the exclusion is substantive on rectangles that contain a neighbor of the corner.",
+      "quantifiers": "The prohibition applies to every pair of distinct cells in the same finite rectangle.",
+      "scope_and_credit": "A228506 states all four adjacency directions in the entry name and applies the same board rule across columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required height is 3 and its largest lag reaches height one. No equation uses a height-zero value.",
+      "clause": "column-1-recurrence",
+      "conclusion": "The current count equals the linear combination of earlier counts with coefficients one and one, in that order, in the integers.",
+      "definitions": "The sequence is the literal corner-occupied count at width 1. Lag terms run in index order from one through 2.",
+      "dependencies": "The equation uses the literal count and signed integer arithmetic. The sixth- and seventh-column order conditions are separate conjuncts.",
+      "hypotheses": "The lower bound 3 ensures that all 2 lagged counts refer to strictly positive heights and their natural differences have the intended values.",
+      "nonvacuity": "The lower bound has a first admissible height and there are arbitrarily large admissible heights, at which the corner count is defined.",
+      "quantifiers": "The width is fixed at 1. The relation is required at every natural height from 3 onward, equivalent to the source reading with positive arguments.",
+      "scope_and_credit": "A228506 Formula lists the first column and cross-references A000045, the Fibonacci sequence. This is an elementary subclause of the bundle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required height is 3 and its largest lag reaches height one. No equation uses a height-zero value.",
+      "clause": "column-2-recurrence",
+      "conclusion": "The current count equals the linear combination of earlier counts with coefficients one and two, in that order, in the integers.",
+      "definitions": "The sequence is the literal corner-occupied count at width 2. Lag terms run in index order from one through 2.",
+      "dependencies": "The equation uses the literal count and signed integer arithmetic. The sixth- and seventh-column order conditions are separate conjuncts.",
+      "hypotheses": "The lower bound 3 ensures that all 2 lagged counts refer to strictly positive heights and their natural differences have the intended values.",
+      "nonvacuity": "The lower bound has a first admissible height and there are arbitrarily large admissible heights, at which the corner count is defined.",
+      "quantifiers": "The width is fixed at 2. The relation is required at every natural height from 3 onward, equivalent to the source reading with positive arguments.",
+      "scope_and_credit": "A228506 Formula lists the second column and cross-references A001045, the Jacobsthal sequence. This is an elementary subclause of the bundle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required height is 4 and its largest lag reaches height one. No equation uses a height-zero value.",
+      "clause": "column-3-recurrence",
+      "conclusion": "The current count equals the linear combination of earlier counts with coefficients two, three and minus two, in that order, in the integers.",
+      "definitions": "The sequence is the literal corner-occupied count at width 3. Lag terms run in index order from one through 3.",
+      "dependencies": "The equation uses the literal count and signed integer arithmetic. The sixth- and seventh-column order conditions are separate conjuncts.",
+      "hypotheses": "The lower bound 4 ensures that all 3 lagged counts refer to strictly positive heights and their natural differences have the intended values.",
+      "nonvacuity": "The lower bound has a first admissible height and there are arbitrarily large admissible heights, at which the corner count is defined.",
+      "quantifiers": "The width is fixed at 3. The relation is required at every natural height from 4 onward, equivalent to the source reading with positive arguments.",
+      "scope_and_credit": "A228506 Formula explicitly gives the third-column recurrence in the empirical block without a separately signed contributor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required height is 7 and its largest lag reaches height one. No equation uses a height-zero value.",
+      "clause": "column-5-recurrence",
+      "conclusion": "The current count equals the linear combination of earlier counts with coefficients two, sixteen, one, minus twenty-seven, one and four, in that order, in the integers.",
+      "definitions": "The sequence is the literal corner-occupied count at width 5. Lag terms run in index order from one through 6.",
+      "dependencies": "The equation uses the literal count and signed integer arithmetic. The sixth- and seventh-column order conditions are separate conjuncts.",
+      "hypotheses": "The lower bound 7 ensures that all 6 lagged counts refer to strictly positive heights and their natural differences have the intended values.",
+      "nonvacuity": "The lower bound has a first admissible height and there are arbitrarily large admissible heights, at which the corner count is defined.",
+      "quantifiers": "The width is fixed at 5. The relation is required at every natural height from 7 onward, equivalent to the source reading with positive arguments.",
+      "scope_and_credit": "A228506 Formula explicitly gives the fifth-column recurrence. The source lists the fourth-column recurrence in a separate row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sixth-column recurrence starts at height nine and the seventh-column recurrence starts at height fifteen. Both first tests reach height one.",
+      "clause": "recurrence-existence",
+      "conclusion": "A single homogeneous linear recurrence with fixed integer coefficients and nonzero final lag holds at every required height.",
+      "definitions": "The index in Fin d starts at zero. Adding one supplies the lags from one to d, and the last lag must carry a nonzero integer coefficient.",
+      "dependencies": "The recurrence depends on the integer-valued count, the finite sum over its lag indices and the displayed meaning of a final nonzero coefficient.",
+      "hypotheses": "The counted sequence satisfies the shared corner and adjacency conditions. Every height exceeds the stated order, so each lagged height is positive.",
+      "nonvacuity": "Both orders are positive, so the final coefficient has an index and infinitely many heights are subject to the proposed recurrence.",
+      "quantifiers": "For each width and claimed order, one coefficient vector is chosen before quantifying over all heights above that order.",
+      "scope_and_credit": "The A228506 order shorthand prints no coefficients. Fixed integer coefficients are the frozen statement’s explicit reading of the preceding signed linear formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first height for a candidate of order e is e plus one, so the exclusion uses the same positive-index convention as the proposed recurrence.",
+      "clause": "least-order",
+      "conclusion": "Lean negates satisfaction for every such vector. Vectors with trailing zeros are also excluded, as required by the frozen formulation.",
+      "definitions": "A shorter vector counts as successful only when the shared recurrence predicate holds at every height strictly above its own length.",
+      "dependencies": "This clause depends on the same count and recurrence predicate as existence, with the order and coefficient domain made explicit.",
+      "hypotheses": "The excluded order is at least one and strictly smaller than the claimed order. All tested height arguments of its relation are positive.",
+      "nonvacuity": "Both claimed orders admit candidate shorter orders. For a successful vector there would be infinitely many height instances.",
+      "quantifiers": "The universal exclusion ranges over each positive smaller order and every integer coefficient vector of that size.",
+      "scope_and_credit": "Minimum order is the frozen reading of the unsigned empirical order labels in A228506. The entry does not spell out a separate minimality convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height 9, the last lag reaches height one. Any shorter relation is tested from the first height exceeding its own order.",
+      "clause": "column-6-order",
+      "conclusion": "The width-6 sequence has an integer recurrence of order 8 valid across the full required range and no valid positive shorter order.",
+      "definitions": "Least order 8 combines the existence of an exact integer recurrence and the exclusion of shorter integer recurrences for this board count.",
+      "dependencies": "The last Lean line applies leastOrder at width 6 and order 8, independently of the other width in the conjunction.",
+      "hypotheses": "The last coefficient is nonzero in the order-8 recurrence, and every lagged height is positive since the height is at least 9.",
+      "nonvacuity": "The width and order are positive, the count has a valid board at each tested height, and the relation is tested over an unbounded range.",
+      "quantifiers": "The parameters are fixed at width 6 and claimed order 8. The predicates quantify over all eligible heights and shorter positive orders.",
+      "scope_and_credit": "The empirical source line reads k=6: [order 8]. The exact order convention is declared in the frozen manuscript, and this source line supplies no coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height 15, the last lag reaches height one. Any shorter relation is tested from the first height exceeding its own order.",
+      "clause": "column-7-order",
+      "conclusion": "The width-7 sequence has an integer recurrence of order 14 valid across the full required range and no valid positive shorter order.",
+      "definitions": "Least order 14 combines the existence of an exact integer recurrence and the exclusion of shorter integer recurrences for this board count.",
+      "dependencies": "The last Lean line applies leastOrder at width 7 and order 14, independently of the other width in the conjunction.",
+      "hypotheses": "The last coefficient is nonzero in the order-14 recurrence, and every lagged height is positive since the height is at least 15.",
+      "nonvacuity": "The width and order are positive, the count has a valid board at each tested height, and the relation is tested over an unbounded range.",
+      "quantifiers": "The parameters are fixed at width 7 and claimed order 14. The predicates quantify over all eligible heights and shorter positive orders.",
+      "scope_and_credit": "The empirical source line reads k=7: [order 14]. The exact order convention is declared in the frozen manuscript, and this source line supplies no coefficients.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d568e3872ee1a70136be22ee25a078d5cc5498cb08f7027441f7202774582ce4",
+  "repository": "lean4human/L4H-20261211-035152-DF21-HardinA228506OtherColumnKingRecurrences",
+  "reviewer_operation": "site-review-PUlJfxy9RATZYhlqJeJMTSRcWo1zfC9exWo9qRV_vq8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the recovered A228506 entry name, positive-index table and empirical formula block against the full registered mathematical statement. The four explicit equations preserve the lag order and signed coefficients. The sixth and seventh columns instantiate the disclosed least-order interpretation of the source labels. The fourth column belongs to the existing A228502 registration. The source supplies neither a recurrence for further columns nor a uniform-width claim in its empirical block.",
+  "source_digest": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83",
+  "target_id": "proposition"
+}
