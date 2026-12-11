@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n$ and $k$, let $T(n,k)$ be the number of binary arrays $A:\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,k-1\\}\\to\\{0,1\\}$ with $A(0,0)=1$. Two distinct cells $(i,j)$ and $(i',j')$ are forbidden to both have value $1$ if",
+      "id": "array-count",
+      "lean_fragment": "  let count : ℕ → ℕ → ℤ := fun n k =>\n    ((Finset.univ.filter (fun A : Fin n × Fin k → Bool =>\n      (∃ i : Fin n, ∃ j : Fin k, i.val = 0 ∧ j.val = 0 ∧ A (i, j) = true) ∧\n      ∀ p q : Fin n × Fin k, p ≠ q →\n        max (Nat.dist p.1.val q.1.val) (Nat.dist p.2.val q.2.val) = 1 →\n        ¬ (A p = true ∧ A q = true))).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $n$ and $k$, let $T(n,k)$ be the number of binary arrays $A:\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,k-1\\}\\to\\{0,1\\}$ with $A(0,0)=1$. Two distinct cells $(i,j)$ and $(i',j')$ are forbidden to both have value $1$ if\n\n$$\n\\max\\bigl(|i-i'|,|j-j'|\\bigr)=1.\n$$",
+      "id": "king-adjacency",
+      "lean_fragment": "      ∀ p q : Fin n × Fin k, p ≠ q →\n        max (Nat.dist p.1.val q.1.val) (Nat.dist p.2.val q.2.val) = 1 →\n        ¬ (A p = true ∧ A q = true))).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_1(n)&=a_1(n-1)+a_1(n-2) &&(n\\ge 3),\\\\",
+      "id": "column-1-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 3 ≤ n → count n 1 = count (n - 1) 1 + count (n - 2) 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_2(n)&=a_2(n-1)+2a_2(n-2) &&(n\\ge 3),\\\\",
+      "id": "column-2-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 3 ≤ n → count n 2 = count (n - 1) 2 + 2 * count (n - 2) 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_3(n)&=2a_3(n-1)+3a_3(n-2)-2a_3(n-3) &&(n\\ge 4),\\\\",
+      "id": "column-3-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 4 ≤ n →\n    count n 3 = 2 * count (n - 1) 3 + 3 * count (n - 2) 3 - 2 * count (n - 3) 3) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_5(n)&=2a_5(n-1)+16a_5(n-2)+a_5(n-3)\\\\\n&\\quad-27a_5(n-4)+a_5(n-5)+4a_5(n-6) &&(n\\ge 7).",
+      "id": "column-5-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 7 ≤ n →\n    count n 5 = 2 * count (n - 1) 5 + 16 * count (n - 2) 5 + count (n - 3) 5 -\n      27 * count (n - 4) 5 + count (n - 5) 5 + 4 * count (n - 6) 5) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry gives the empirical order $8$ for column $6$ and order $14$ for column $7$. Establish these recurrence orders for $(k,d)\\in\\{(6,8),(7,14)\\}$. For each pair, there must exist fixed integer coefficients $c_1,\\ldots,c_d$ with $c_d\\ne 0$ such that\n\n$$\na_k(n)=\\sum_{i=1}^{d}c_i a_k(n-i)\\qquad\\text{for every }n\\ge d+1.\n$$",
+      "id": "recurrence-existence",
+      "lean_fragment": "  let satisfiesRecurrence : (k d : ℕ) → (Fin d → ℤ) → Prop := fun k d c =>\n    ∀ n : ℕ, d < n →\n      count n k = Finset.univ.sum (fun i : Fin d => c i * count (n - (i.val + 1)) k)\n  let leastOrder : ℕ → ℕ → Prop := fun k d =>\n    (∃ c : Fin d → ℤ,\n      (∃ i : Fin d, i.val + 1 = d ∧ c i ≠ 0) ∧ satisfiesRecurrence k d c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order is understood as least possible. For every integer $e$ with $1\\le e<d$, no choice of $e$ fixed integer coefficients gives a recurrence valid at every index $n\\ge e+1$. The original entry specifies only the orders for these two columns, leaving their coefficients to be determined.",
+      "id": "least-order",
+      "lean_fragment": "  let leastOrder : ℕ → ℕ → Prop := fun k d =>\n    (∃ c : Fin d → ℤ,\n      (∃ i : Fin d, i.val + 1 = d ∧ c i ≠ 0) ∧ satisfiesRecurrence k d c) ∧\n    (∀ e : ℕ, 0 < e → e < d → ∀ c : Fin e → ℤ, ¬ satisfiesRecurrence k e c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry gives the empirical order $8$ for column $6$ and order $14$ for column $7$. Establish these recurrence orders for $(k,d)\\in\\{(6,8),(7,14)\\}$. For each pair, there must exist fixed integer coefficients $c_1,\\ldots,c_d$ with $c_d\\ne 0$ such that\n\n$$\na_k(n)=\\sum_{i=1}^{d}c_i a_k(n-i)\\qquad\\text{for every }n\\ge d+1.\n$$\n\nThe order is understood as least possible. For every integer $e$ with $1\\le e<d$, no choice of $e$ fixed integer coefficients gives a recurrence valid at every index $n\\ge e+1$. The original entry specifies only the orders for these two columns, leaving their coefficients to be determined.",
+      "id": "column-6-order",
+      "lean_fragment": "  leastOrder 6 8 ∧ leastOrder 7 14",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entry gives the empirical order $8$ for column $6$ and order $14$ for column $7$. Establish these recurrence orders for $(k,d)\\in\\{(6,8),(7,14)\\}$. For each pair, there must exist fixed integer coefficients $c_1,\\ldots,c_d$ with $c_d\\ne 0$ such that\n\n$$\na_k(n)=\\sum_{i=1}^{d}c_i a_k(n-i)\\qquad\\text{for every }n\\ge d+1.\n$$\n\nThe order is understood as least possible. For every integer $e$ with $1\\le e<d$, no choice of $e$ fixed integer coefficients gives a recurrence valid at every index $n\\ge e+1$. The original entry specifies only the orders for these two columns, leaving their coefficients to be determined.",
+      "id": "column-7-order",
+      "lean_fragment": "  leastOrder 6 8 ∧ leastOrder 7 14",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a82b802a5bb34fcb14aad3d35aa6c0d17827974c",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for four explicit recurrences in widths one, two, three and five and for the least integer recurrence orders of widths six and seven. The first two relations are elementary cases retained from the same source block.",
+      "credit": "The OEIS entry A228506 credits R. H. Hardin and is dated August 23, 2013. The empirical formulas have no separate byline in the recovered entry. The fourth-column conjectures are registered separately under A228502, whose generating-function contribution is signed by Colin Barker.",
+      "motivation": "The table counts binary rectangles with an occupied top-left corner and no king-adjacent occupied cells. The empirical column formulas raise the question of which exact recurrences these literal counts satisfy.",
+      "statement": "For the literal array counts defined below, establish the empirical recurrences and recurrence orders in the remaining explicitly listed columns of OEIS A228506. Write $a_k(n)=T(n,k)$.\n\n$$\n\\begin{aligned}\na_1(n)&=a_1(n-1)+a_1(n-2) &&(n\\ge 3),\\\\\na_2(n)&=a_2(n-1)+2a_2(n-2) &&(n\\ge 3),\\\\\na_3(n)&=2a_3(n-1)+3a_3(n-2)-2a_3(n-3) &&(n\\ge 4),\\\\\na_5(n)&=2a_5(n-1)+16a_5(n-2)+a_5(n-3)\\\\\n&\\quad-27a_5(n-4)+a_5(n-5)+4a_5(n-6) &&(n\\ge 7).\n\\end{aligned}\n$$\n\nThe entry gives the empirical order $8$ for column $6$ and order $14$ for column $7$. Establish these recurrence orders for $(k,d)\\in\\{(6,8),(7,14)\\}$. For each pair, there must exist fixed integer coefficients $c_1,\\ldots,c_d$ with $c_d\\ne 0$ such that\n\n$$\na_k(n)=\\sum_{i=1}^{d}c_i a_k(n-i)\\qquad\\text{for every }n\\ge d+1.\n$$\n\nThe order is understood as least possible. For every integer $e$ with $1\\le e<d$, no choice of $e$ fixed integer coefficients gives a recurrence valid at every index $n\\ge e+1$. The original entry specifies only the orders for these two columns, leaving their coefficients to be determined.\n\nThe first two equalities are elementary cases, included to retain the full list of empirical assertions for the other explicitly specified columns.",
+      "title": "Hardin’s recurrence conjectures for the other listed columns of OEIS A228506"
+    },
+    "zh": {
+      "contribution": "冻结目标要求证明第一、二、三、五栏的显式递推，以及第六、七栏的最小整数递推阶数。前两条等式属于初等特例，随原条目的经验段一并保留。",
+      "credit": "整数数列在线百科全书 A228506 条目的署名作者为 R. H. Hardin，署名日期为 2013 年 8 月 23 日。恢复的经验公式段无独立署名。第四栏另以 A228502 登记，其中生成函数由 Colin Barker 署名。",
+      "motivation": "这张表统计左上角固定占据、任意两个占据格互不构成国王邻接的二元矩形。原条目逐栏列出经验公式，提出了这些实际计数满足哪些精确递推的问题。",
+      "statement": "对下文定义的实际数组计数，证明 OEIS A228506 中其余明确列出的各栏的经验递推关系及递推阶数。记 $a_k(n)=T(n,k)$。\n\n$$\n\\begin{aligned}\na_1(n)&=a_1(n-1)+a_1(n-2) &&(n\\ge 3),\\\\\na_2(n)&=a_2(n-1)+2a_2(n-2) &&(n\\ge 3),\\\\\na_3(n)&=2a_3(n-1)+3a_3(n-2)-2a_3(n-3) &&(n\\ge 4),\\\\\na_5(n)&=2a_5(n-1)+16a_5(n-2)+a_5(n-3)\\\\\n&\\quad-27a_5(n-4)+a_5(n-5)+4a_5(n-6) &&(n\\ge 7).\n\\end{aligned}\n$$\n\n原条目经验性地给出第 $6$ 栏的阶数 $8$，以及第 $7$ 栏的阶数 $14$。对于 $(k,d)\\in\\{(6,8),(7,14)\\}$，证明相应递推阶数。对每一对参数，须存在固定整数系数 $c_1,\\ldots,c_d$，满足 $c_d\\ne 0$，且\n\n$$\na_k(n)=\\sum_{i=1}^{d}c_i a_k(n-i)\\qquad\\text{对所有 }n\\ge d+1.\n$$\n\n这里将递推阶数理解为最小可能阶数。对于每个满足 $1\\le e<d$ 的整数 $e$，不存在一组 $e$ 个固定整数系数，使递推关系对所有 $n\\ge e+1$ 成立。原条目仅给出这两栏的阶数，具体系数有待确定。\n\n前两个等式是初等情形，此处予以保留，以完整呈现其余明确指定各栏的经验性断言。",
+      "title": "Hardin 关于 OEIS A228506 其余已列各栏的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-035152-DF21-HardinA228506OtherColumnKingRecurrences",
+  "review_scope": {
+    "boundary_cases": "The first explicit recurrence heights are three, three, four and seven. The first heights for orders eight and fourteen are nine and fifteen. At those starts the largest lag reaches height one.",
+    "correspondence": {
+      "conclusion": "The six conjuncts assert the four displayed recurrence equations and the two least orders. The orders require existence of a recurrence and exclusion of every shorter positive integer recurrence.",
+      "correspondence": "The finite product encodes the cell set, the filter enforces the occupation rule, and the integer count implements each signed equation. Finite coefficient indices are shifted by one to give the exact lag list.",
+      "definitions": "The count is the cardinality of admissible labeled binary arrays, with ordinary king adjacency and an occupied top-left corner. The general recurrence is a homogeneous linear relation with fixed integer coefficients.",
+      "hypotheses": "The dimensions and all recurrence arguments are positive. The first four clauses fix their widths and starting heights, and the two order clauses fix widths six and seven.",
+      "reviewer": "site-review-PUlJfxy9RATZYhlqJeJMTSRcWo1zfC9exWo9qRV_vq8",
+      "scope": "The result covers the six remaining expressly listed columns. The fourth-column recurrence and generating function are registered under A228502. Minimum order with fixed integer coefficients is the declared reading of the two empirical order labels.",
+      "source_statement": "A228506 names the corner-occupied binary rectangle, then lists empirical relations for columns one through seven. The frozen statement retains the entries for columns one, two, three, five, six and seven."
+    },
+    "dependencies": "All definitions are local to the closed target and use Mathlib finite enumeration, natural distance, integer arithmetic and finite sums. The known fourth-column declaration does not enter these obligations.",
+    "domains": "Heights and widths occurring in the assertions are positive naturals, the cell endpoints are ordinary finite zero-based coordinates, and coefficients and counts in the recurrence equalities are integers.",
+    "nonvacuity": "The array with only its top-left cell occupied supplies a board at every relevant dimension. Each explicit recurrence and each proposed order is tested over infinitely many heights.",
+    "preparer": "site-publication-a82b802a5bb34fcb14aad3d35aa6c0d17827974c",
+    "reviewer": "site-review-PUlJfxy9RATZYhlqJeJMTSRcWo1zfC9exWo9qRV_vq8",
+    "source_sha256": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83",
+    "target_digest": "c7d973727d7cf7436f026d1733a9e9b9982e44da9608c2a06d4baeb5fee70b76"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A228506, the empirical column formulas in the Formula section for the first, second, third, fifth, sixth and seventh columns, together with the entry name and the first two column cross-references.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is the credited entry author, dated August 23, 2013. The empirical formula block has no separate author or date in the recovered entry. The first two columns have cross-references to the Fibonacci and Jacobsthal sequences and follow by elementary last-row decomposition. The fourth column of the same table is covered by the existing Hardin and Barker problem on OEIS A228502.",
+    "revision": "a82b802a5bb34fcb14aad3d35aa6c0d17827974c",
+    "sha256": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83"
+  },
+  "source_digest": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83",
+  "sources": {
+    "README.md": {
+      "sha256": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count : ℕ → ℕ → ℤ := fun n k =>\n    ((Finset.univ.filter (fun A : Fin n × Fin k → Bool =>\n      (∃ i : Fin n, ∃ j : Fin k, i.val = 0 ∧ j.val = 0 ∧ A (i, j) = true) ∧\n      ∀ p q : Fin n × Fin k, p ≠ q →\n        max (Nat.dist p.1.val q.1.val) (Nat.dist p.2.val q.2.val) = 1 →\n        ¬ (A p = true ∧ A q = true))).card : ℤ)\n  let satisfiesRecurrence : (k d : ℕ) → (Fin d → ℤ) → Prop := fun k d c =>\n    ∀ n : ℕ, d < n →\n      count n k = Finset.univ.sum (fun i : Fin d => c i * count (n - (i.val + 1)) k)\n  let leastOrder : ℕ → ℕ → Prop := fun k d =>\n    (∃ c : Fin d → ℤ,\n      (∃ i : Fin d, i.val + 1 = d ∧ c i ≠ 0) ∧ satisfiesRecurrence k d c) ∧\n    (∀ e : ℕ, 0 < e → e < d → ∀ c : Fin e → ℤ, ¬ satisfiesRecurrence k e c)\n  (∀ n : ℕ, 3 ≤ n → count n 1 = count (n - 1) 1 + count (n - 2) 1) ∧\n  (∀ n : ℕ, 3 ≤ n → count n 2 = count (n - 1) 2 + 2 * count (n - 2) 2) ∧\n  (∀ n : ℕ, 4 ≤ n →\n    count n 3 = 2 * count (n - 1) 3 + 3 * count (n - 2) 3 - 2 * count (n - 3) 3) ∧\n  (∀ n : ℕ, 7 ≤ n →\n    count n 5 = 2 * count (n - 1) 5 + 16 * count (n - 2) 5 + count (n - 3) 5 -\n      27 * count (n - 4) 5 + count (n - 5) 5 + 4 * count (n - 6) 5) ∧\n  leastOrder 6 8 ∧ leastOrder 7 14\n",
+    "state": "preparing",
+    "target_digest": "c7d973727d7cf7436f026d1733a9e9b9982e44da9608c2a06d4baeb5fee70b76"
+  },
+  "target_id": "proposition"
+}
