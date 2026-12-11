@@ -24,6 +24,30 @@
           "value": "证明原条目对其余明确列出的宽度所记录的经验递推公式与递推阶数，计数对象为左上角固定占据且国王互不攻击的数组。"
         }
       },
+      "review": {
+        "boundary_cases": "The first explicit recurrence heights are three, three, four and seven. The first heights for orders eight and fourteen are nine and fifteen. At those starts the largest lag reaches height one.",
+        "correspondence": {
+          "conclusion": "The six conjuncts assert the four displayed recurrence equations and the two least orders. The orders require existence of a recurrence and exclusion of every shorter positive integer recurrence.",
+          "correspondence": "The finite product encodes the cell set, the filter enforces the occupation rule, and the integer count implements each signed equation. Finite coefficient indices are shifted by one to give the exact lag list.",
+          "definitions": "The count is the cardinality of admissible labeled binary arrays, with ordinary king adjacency and an occupied top-left corner. The general recurrence is a homogeneous linear relation with fixed integer coefficients.",
+          "hypotheses": "The dimensions and all recurrence arguments are positive. The first four clauses fix their widths and starting heights, and the two order clauses fix widths six and seven.",
+          "reviewer": "site-review-PUlJfxy9RATZYhlqJeJMTSRcWo1zfC9exWo9qRV_vq8",
+          "scope": "The result covers the six remaining expressly listed columns. The fourth-column recurrence and generating function are registered under A228502. Minimum order with fixed integer coefficients is the declared reading of the two empirical order labels.",
+          "source_statement": "A228506 names the corner-occupied binary rectangle, then lists empirical relations for columns one through seven. The frozen statement retains the entries for columns one, two, three, five, six and seven."
+        },
+        "dependencies": "All definitions are local to the closed target and use Mathlib finite enumeration, natural distance, integer arithmetic and finite sums. The known fourth-column declaration does not enter these obligations.",
+        "domains": "Heights and widths occurring in the assertions are positive naturals, the cell endpoints are ordinary finite zero-based coordinates, and coefficients and counts in the recurrence equalities are integers.",
+        "evidence": {
+          "audit_sha256": "65936c481cbfbcde65ad0fd12b85e6c6eb7df268ee4b44346a31780ce4444419",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d568e3872ee1a70136be22ee25a078d5cc5498cb08f7027441f7202774582ce4"
+        },
+        "nonvacuity": "The array with only its top-left cell occupied supplies a board at every relevant dimension. Each explicit recurrence and each proposed order is tested over infinitely many heights.",
+        "preparer": "site-publication-a82b802a5bb34fcb14aad3d35aa6c0d17827974c",
+        "reviewer": "site-review-PUlJfxy9RATZYhlqJeJMTSRcWo1zfC9exWo9qRV_vq8",
+        "source_sha256": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83",
+        "target_digest": "c7d973727d7cf7436f026d1733a9e9b9982e44da9608c2a06d4baeb5fee70b76"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "a82b802a5bb34fcb14aad3d35aa6c0d17827974c",
         "sha256": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c7d973727d7cf7436f026d1733a9e9b9982e44da9608c2a06d4baeb5fee70b76"
     }
   }
