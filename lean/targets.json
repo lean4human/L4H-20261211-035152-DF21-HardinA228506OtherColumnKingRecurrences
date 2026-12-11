@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-035152-DF21-HardinA228506OtherColumnKingRecurrences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the literal array counts defined below, establish the empirical recurrences and recurrence orders in the remaining explicitly listed columns of OEIS A228506. Write $a_k(n)=T(n,k)$.\n\n$$\n\\begin{aligned}\na_1(n)&=a_1(n-1)+a_1(n-2) &&(n\\ge 3),\\\\\na_2(n)&=a_2(n-1)+2a_2(n-2) &&(n\\ge 3),\\\\\na_3(n)&=2a_3(n-1)+3a_3(n-2)-2a_3(n-3) &&(n\\ge 4),\\\\\na_5(n)&=2a_5(n-1)+16a_5(n-2)+a_5(n-3)\\\\\n&\\quad-27a_5(n-4)+a_5(n-5)+4a_5(n-6) &&(n\\ge 7).\n\\end{aligned}\n$$\n\nThe entry gives the empirical order $8$ for column $6$ and order $14$ for column $7$. Establish these recurrence orders for $(k,d)\\in\\{(6,8),(7,14)\\}$. For each pair, there must exist fixed integer coefficients $c_1,\\ldots,c_d$ with $c_d\\ne 0$ such that\n\n$$\na_k(n)=\\sum_{i=1}^{d}c_i a_k(n-i)\\qquad\\text{for every }n\\ge d+1.\n$$\n\nThe order is understood as least possible. For every integer $e$ with $1\\le e<d$, no choice of $e$ fixed integer coefficients gives a recurrence valid at every index $n\\ge e+1$. The original entry specifies only the orders for these two columns, leaving their coefficients to be determined.\n\nThe first two equalities are elementary cases, included to retain the full list of empirical assertions for the other explicitly specified columns.",
+          "title": "Hardin’s recurrence conjectures for the other listed columns of OEIS A228506",
+          "value": "Establishes the exact recurrence formulas and recurrence orders recorded empirically for the other explicitly listed widths of the corner-occupied, non-attacking king array table."
+        },
+        "zh": {
+          "statement": "对下文定义的实际数组计数，证明 OEIS A228506 中其余明确列出的各栏的经验递推关系及递推阶数。记 $a_k(n)=T(n,k)$。\n\n$$\n\\begin{aligned}\na_1(n)&=a_1(n-1)+a_1(n-2) &&(n\\ge 3),\\\\\na_2(n)&=a_2(n-1)+2a_2(n-2) &&(n\\ge 3),\\\\\na_3(n)&=2a_3(n-1)+3a_3(n-2)-2a_3(n-3) &&(n\\ge 4),\\\\\na_5(n)&=2a_5(n-1)+16a_5(n-2)+a_5(n-3)\\\\\n&\\quad-27a_5(n-4)+a_5(n-5)+4a_5(n-6) &&(n\\ge 7).\n\\end{aligned}\n$$\n\n原条目经验性地给出第 $6$ 栏的阶数 $8$，以及第 $7$ 栏的阶数 $14$。对于 $(k,d)\\in\\{(6,8),(7,14)\\}$，证明相应递推阶数。对每一对参数，须存在固定整数系数 $c_1,\\ldots,c_d$，满足 $c_d\\ne 0$，且\n\n$$\na_k(n)=\\sum_{i=1}^{d}c_i a_k(n-i)\\qquad\\text{对所有 }n\\ge d+1.\n$$\n\n这里将递推阶数理解为最小可能阶数。对于每个满足 $1\\le e<d$ 的整数 $e$，不存在一组 $e$ 个固定整数系数，使递推关系对所有 $n\\ge e+1$ 成立。原条目仅给出这两栏的阶数，具体系数有待确定。\n\n前两个等式是初等情形，此处予以保留，以完整呈现其余明确指定各栏的经验性断言。",
+          "title": "Hardin 关于 OEIS A228506 其余已列各栏的递推猜想",
+          "value": "证明原条目对其余明确列出的宽度所记录的经验递推公式与递推阶数，计数对象为左上角固定占据且国王互不攻击的数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A228506, the empirical column formulas in the Formula section for the first, second, third, fifth, sixth and seventh columns, together with the entry name and the first two column cross-references.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is the credited entry author, dated August 23, 2013. The empirical formula block has no separate author or date in the recovered entry. The first two columns have cross-references to the Fibonacci and Jacobsthal sequences and follow by elementary last-row decomposition. The fourth column of the same table is covered by the existing Hardin and Barker problem on OEIS A228502.",
+        "revision": "a82b802a5bb34fcb14aad3d35aa6c0d17827974c",
+        "sha256": "a2d1753b55d642caa1373f9f29aee6e9d08d91c86aac95a536f8fec8d05c1b83"
+      },
+      "state": "preparing",
+      "target_digest": "c7d973727d7cf7436f026d1733a9e9b9982e44da9608c2a06d4baeb5fee70b76"
+    }
+  }
 }
